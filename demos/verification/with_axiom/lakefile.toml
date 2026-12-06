@@ -1,0 +1,6 @@
+name = "verification_with_axiom"
+version = "0.1.0"
+defaultTargets = ["WithAxiom"]
+
+[[lean_lib]]
+name = "WithAxiom"

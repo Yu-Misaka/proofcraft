@@ -1,0 +1,27 @@
+name = "comparator_demo"
+version = "0.1.0"
+defaultTargets = ["Challenge", "SolutionA_Correct"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "ChallengeDefHole"
+
+[[lean_lib]]
+name = "SolutionA_Correct"
+
+[[lean_lib]]
+name = "SolutionB_Sorry"
+
+[[lean_lib]]
+name = "SolutionC_Axiom"
+
+[[lean_lib]]
+name = "SolutionD_ModifiedStatement"
+
+[[lean_lib]]
+name = "SolutionE_ModifiedDefinition"
+
+[[lean_lib]]
+name = "SolutionF_DefHole"

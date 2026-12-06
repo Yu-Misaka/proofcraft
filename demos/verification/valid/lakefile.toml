@@ -1,0 +1,6 @@
+name = "verification_valid"
+version = "0.1.0"
+defaultTargets = ["Valid"]
+
+[[lean_lib]]
+name = "Valid"

@@ -1,0 +1,6 @@
+name = "verification_with_sorry"
+version = "0.1.0"
+defaultTargets = ["WithSorry"]
+
+[[lean_lib]]
+name = "WithSorry"

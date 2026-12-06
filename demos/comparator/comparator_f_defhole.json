@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ChallengeDefHole",
+  "solution_module": "SolutionF_DefHole",
+  "theorem_names": ["goodNumber_spec"],
+  "definition_names": ["goodNumber"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
