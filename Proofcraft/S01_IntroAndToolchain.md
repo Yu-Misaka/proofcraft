@@ -6,27 +6,27 @@ To check whether a term `p` proves a proposition `P`, Lean checks whether `p` ha
 
 A simple example: how do we prove `(A ∧ B) → (B ∧ A)`?
 
-<Lean> Our goal is a term of type `(A ∧ B) → (B ∧ A)`.
-<Math> Our goal is to prove `(A ∧ B) → (B ∧ A)`.
+[Lean] Our goal is a term of type `(A ∧ B) → (B ∧ A)`.
+[Math] Our goal is to prove `(A ∧ B) → (B ∧ A)`.
 
           ↓ constructor of funtion type
-<Lean> To construct a function of type `P → Q`, take an input of type `P` and construct an output of type `Q`.
-<Math> To prove `P → Q`, assume `P` and derive `Q`.
+[Lean] To construct a function of type `P → Q`, take an input of type `P` and construct an output of type `Q`.
+[Math] To prove `P → Q`, assume `P` and derive `Q`.
 
              ↓ eliminator of function type
-<Lean> Here, take an input `h : A ∧ B`.
-<Math> Assume `A ∧ B`, with proof `h`.
+[Lean] Here, take an input `h : A ∧ B`.
+[Math] Assume `A ∧ B`, with proof `h`.
 
        ↓ eliminator of product type
-<Lean> Extract `h.1 : A` and `h.2 : B` from `h`.
-<Math> From `A ∧ B`, obtain a proof of `A` and a proof of `B`.
+[Lean] Extract `h.1 : A` and `h.2 : B` from `h`.
+[Math] From `A ∧ B`, obtain a proof of `A` and a proof of `B`.
 
        ↓ constructor of product type
-<Lean> Put them together in reverse order: `⟨h.2, h.1⟩ : B ∧ A`.
-<Math> Combine the proof of `B` with the proof of `A` to prove `B ∧ A`.
+[Lean] Put them together in reverse order: `⟨h.2, h.1⟩ : B ∧ A`.
+[Math] Combine the proof of `B` with the proof of `A` to prove `B ∧ A`.
 
-<Lean> The whole function is `fun h ↦ ⟨h.2, h.1⟩`.
-<Math> This proves the implication `(A ∧ B) → (B ∧ A)`.
+[Lean] The whole function is `fun h ↦ ⟨h.2, h.1⟩`.
+[Math] This proves the implication `(A ∧ B) → (B ∧ A)`.
 
 # After installation
 
