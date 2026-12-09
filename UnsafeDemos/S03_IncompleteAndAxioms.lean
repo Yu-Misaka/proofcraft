@@ -59,4 +59,6 @@ theorem via_native_decide : 2 + 2 = 4 := by
 #print axioms from_custom_axiom
 #print axioms via_native_decide
 
+theorem broken_claim : 1 = 2 := rfl
+
 end UnsafeDemos.S03
