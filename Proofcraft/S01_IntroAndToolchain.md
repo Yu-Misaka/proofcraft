@@ -58,7 +58,7 @@ A simple example: how do we prove `(A ∧ B) → (B ∧ A)`?
   lake init <name> <template>
 
   lake build Proofcraft/Main.lean            ← file path
-  lake build lake build Proofcraft.Main      ← module name
+  lake build Proofcraft.Main                 ← module name
   lake build demos/main.lean                 ← error: unknown package `demos`
         ↑ automatically rebuild outdated cache
 
