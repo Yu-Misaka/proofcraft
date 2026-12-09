@@ -1,7 +1,7 @@
 module
 
 public import Proofcraft.InspectionHelpers
-public import Mathlib.Algebra.Group.Int.Defs
+meta import Mathlib.Algebra.Group.Int.Defs
 
 /-!
 # Section 2: What Lean Actually Processes

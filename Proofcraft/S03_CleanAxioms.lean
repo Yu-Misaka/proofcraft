@@ -18,19 +18,26 @@ public section
 
 namespace Proofcraft.S03
 
-/-- Proved purely constructively (no axioms at all, not even `propext` or `Classical.choice`). -/
+#print propext
+#print Quot.sound
+#print Classical.choice
+
 theorem add_comm_constructive : ∀ a b : Nat, a + b = b + a
   | 0, b => (Nat.zero_add b).trans (Nat.add_zero b).symm
   | a + 1, b => by
       have ih := add_comm_constructive a b
       rw [Nat.succ_add, ih, Nat.add_succ]
 
-/-- Classical law of excluded middle (depends on `propext`, `Classical.choice`, `Quot.sound` via `Classical.em`). -/
+#print axioms add_comm_constructive
+
 theorem em_classical (P : Prop) : P ∨ ¬ P :=
   Classical.em P
 
-/-- Function extensionality (depends on `propext` and `Quot.sound`). -/
-theorem funext_classical : (fun n : Nat => n + 0) = (fun n : Nat => n) :=
+#print axioms em_classical
+
+theorem funext_classical : (fun n ↦ n + 0) = id :=
   funext Nat.add_zero
+
+#print axioms funext_classical
 
 end Proofcraft.S03
