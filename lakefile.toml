@@ -18,4 +18,5 @@ name = "AITask"
 
 [[lean_exe]]
 name = "proofcraft-cli"
+# No, can't use Proofcraft as target name must not collide
 root = "Proofcraft.S05_Artifacts.Main"
