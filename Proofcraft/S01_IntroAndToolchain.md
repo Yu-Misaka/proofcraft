@@ -69,10 +69,13 @@ A simple example: how do we prove `(A ∧ B) → (B ∧ A)`?
   lake exe proofcraft-cli Proofcraft.S05_Artifacts.Main   ← useful for putting some tools in Tools/ and register
 
   lake exe cache get
+  lake exe mk_all
 
   lake serve      ← lean --server but with project settings
 
   lake shake
+
+  lake update --keep-toolchain
 ```
 
 # File structure
