@@ -16,17 +16,14 @@ namespace Proofcraft.S05
   | 0 => 0
   | n + 1 => sumUpTo n + (n + 1)
 
-private theorem double_succ_helper (s n : Nat) (h : 2 * s = n * (n + 1)) :
-    2 * (s + (n + 1)) = (n + 1) * (n + 2) := by
-  calc
-    2 * (s + (n + 1)) = 2 * s + 2 * (n + 1) := Nat.mul_add 2 s (n + 1)
-    _ = n * (n + 1) + 2 * (n + 1) := by rw [h]
-    _ = (n + 2) * (n + 1) := (Nat.add_mul n 2 (n + 1)).symm
-    _ = (n + 1) * (n + 2) := Nat.mul_comm (n + 2) (n + 1)
-
 /-- Proof erased from runtime code: exists only in the logical environment, not in C/native output. -/
 public theorem sumUpTo_double : ∀ n : Nat, 2 * sumUpTo n = n * (n + 1)
   | 0 => rfl
-  | n + 1 => double_succ_helper (sumUpTo n) n (sumUpTo_double n)
+  | n + 1 => by
+    change 2 * (sumUpTo n + (n + 1)) = _
+    rw [Nat.mul_add, sumUpTo_double, Nat.add_assoc, Nat.mul_add (n + 1), Nat.mul_comm, Nat.mul_comm 2]
+
+public theorem cacheDemo (n : Nat) : n + 0 = n :=
+  Nat.add_zero n
 
 end Proofcraft.S05
