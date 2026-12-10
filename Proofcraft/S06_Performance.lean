@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
 /-!
 # Section 6: Performance and Scalability
 
@@ -49,42 +51,33 @@ theorem uadd_self_eq_udouble : ∀ n : UNat, uadd n n = udouble n
       rw [uadd_succ_left]
       exact congrArg UNat.succ (congrArg UNat.succ (uadd_self_eq_udouble n))
 
-/--
-Experiment 1A (Kernel reduction): `rfl` reduces both `uadd (ofNat 60) (ofNat 60)`
-and `udouble (ofNat 60)` in the kernel. Scales linearly in `n` and hits recursion limits quickly.
--/
-theorem exp1_by_rfl : uadd (ofNat 60) (ofNat 60) = udouble (ofNat 60) := rfl
+set_option profiler true
+set_option profiler.threshold 1
 
-/--
-Experiment 1B (Structural proof): applies `uadd_self_eq_udouble` directly without
-evaluating `uadd` on the unary representation.
--/
-theorem exp1_by_lemma : uadd (ofNat 60) (ofNat 60) = udouble (ofNat 60) :=
-  uadd_self_eq_udouble (ofNat 60)
+-- Experiment 1A (Kernel reduction): `rfl` reduces both `uadd (ofNat 700) (ofNat 700)`
+-- and `udouble (ofNat 700)` in the kernel. Scales linearly in `n` and hits recursion limits quickly.
+set_option maxRecDepth 8192 in
+theorem exp1_by_rfl : uadd (ofNat 700) (ofNat 700) = udouble (ofNat 700) := rfl
 
-/-- Universal statement: works for ALL `n : UNat` in constant proof size! -/
-theorem exp1_forall (n : UNat) : uadd n n = udouble n :=
-  uadd_self_eq_udouble n
+-- Experiment 1B (Structural proof): applies `uadd_self_eq_udouble` directly without
+-- evaluating `uadd` on the unary representation.
+set_option profiler.threshold 0 in
+theorem exp1_by_lemma : uadd (ofNat 700) (ofNat 700) = udouble (ofNat 700) :=
+  uadd_self_eq_udouble (ofNat 700)
 
-/--
-Experiment 2A (Search-driven proof): `simp` explores rewrite rules over a chain of equalities.
--/
-theorem exp2_by_simp (a b c d e f : Nat)
-    (h1 : a = b) (h2 : b = c) (h3 : c = d) (h4 : d = e) (h5 : e = f) :
-    a + (b + (c + 0)) = f + (f + (f + 0)) := by
-  simp [h1, h2, h3, h4, h5]
+-- Experiment 2A: Recursive simplification
+-- ↓ heartbeat: small memory allocations
+#count_heartbeats in
+theorem exp2_by_simp (f : ℕ → ℝ) (x : ℝ) :
+    Real.exp ((∑ i ∈ Finset.range 128, f i) + x) =
+      Real.exp (∑ i ∈ Finset.range 128, f i) * Real.exp x := by
+  simp [Finset.sum_range_succ, Real.exp_add]
 
-/--
-Experiment 2B (Explicit proof term): Direct congruence without tactic search.
--/
-theorem exp2_by_term (a b c d e f : Nat)
-    (h1 : a = b) (h2 : b = c) (h3 : c = d) (h4 : d = e) (h5 : e = f) :
-    a + (b + (c + 0)) = f + (f + (f + 0)) :=
-  have hcf : c = f := h3.trans (h4.trans h5)
-  have hbf : b = f := h2.trans hcf
-  have haf : a = f := h1.trans hbf
-  congrArg (fun x => x + (b + (c + 0))) haf |>.trans <|
-    congrArg (fun x => f + (x + (c + 0))) hbf |>.trans <|
-      congrArg (fun x => f + (f + (x + 0))) hcf
+-- Experiment 2B: Direct theorem application
+#count_heartbeats in
+theorem exp2_by_term (f : ℕ → ℝ) (x : ℝ) :
+    Real.exp ((∑ i ∈ Finset.range 128, f i) + x) =
+      Real.exp (∑ i ∈ Finset.range 128, f i) * Real.exp x :=
+  Real.exp_add _ _
 
 end Proofcraft.S06
