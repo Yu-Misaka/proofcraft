@@ -25,3 +25,6 @@ name = "SolutionE_ModifiedDefinition"
 
 [[lean_lib]]
 name = "SolutionF_DefHole"
+
+[[lean_lib]]
+name = "SolutionG_Malicious"
