@@ -31,7 +31,7 @@ public def pow (_ _ : Nat) : Nat := 0
 
 notation (priority := high) a " ^ " b => pow a b
 
--- after 10w+ lines
+-- after 10w+ lines / in another file
 
 public theorem flt (a b c n : Nat) (_hn : n > 2) :
     (a ^ n + b ^ n) = c ^ n := by
