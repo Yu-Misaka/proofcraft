@@ -70,6 +70,7 @@ Source code --------> Syntax
 #expr [1 + 1]
 
 -- A short source expression becomes much larger once coercions and typeclasses are resolved:
+-- (Part of the reason why memory consumption can be large)
 #stx [(1 : ℚ) / 3 + 2]
 #expr [(1 : ℚ) / 3 + 2]
 
