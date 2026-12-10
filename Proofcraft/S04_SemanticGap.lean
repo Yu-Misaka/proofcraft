@@ -25,6 +25,20 @@ public theorem flt_vacuous (a b c n : Nat) (_hn : n > 2) :
 
 end
 
+section
+
+public def pow (_ _ : Nat) : Nat := 0
+
+notation (priority := high) a " ^ " b => pow a b
+
+-- after 10w+ lines
+
+public theorem flt (a b c n : Nat) (_hn : n > 2) :
+    (a ^ n + b ^ n) = c ^ n := by
+  rfl
+
+end
+
 /-- Natural-number subtraction truncates at 0 (`1 - 2 = 0`), a classic formalization bug. -/
 public theorem nat_sub_underflow_trap : (1 : Nat) - 2 = 0 := rfl
 
