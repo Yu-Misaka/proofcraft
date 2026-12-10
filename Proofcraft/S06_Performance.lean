@@ -9,8 +9,6 @@ Small, deterministic examples illustrating why simple mathematics can vary by
 orders of magnitude in checking time and proof-term size:
 1. Kernel reduction (`rfl` unfolding a recursive computation) vs. a structural lemma.
 2. Automation/search (`simp`) vs. an explicit direct proof term.
-
-See `demos/benchmarks/S06_Profile.lean` to inspect profiler timings.
 -/
 
 public section
